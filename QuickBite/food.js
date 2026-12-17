@@ -1,0 +1,13 @@
+﻿// Original vector illustrations, shared by the menu and landing page.
+function food(id){
+ const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const plate=circle(120,122,114,'#fffdf7')+circle(120,122,103,'#f1ead9')
+ const leaf='<path d="M0 0Q-8-19 22-21Q26 2 0 0" fill="#318349"/><path d="M0 0L18-17" stroke="#185c34" stroke-width="2"/>'
+ const pizza=circle(120,120,102,'#b34f19')+circle(120,117,100,'#ee983a')+circle(120,117,89,'#c9381a')+circle(120,117,84,'#ffcf53')+
+ repeat(76,i=>circle(120+Math.cos(i*7)*((i*43)%81),117+Math.sin(i*7)*((i*43)%81),2+i%5,i%2?'#fff0a7':'#f7ad31'))+
+ repeat(8,i=>'<g transform="rotate('+i*45+' 120 117)"><path d="M120 117V17" stroke="#aa521a" stroke-width="1.6" opacity=".65"/>'+circle(145,58,14,'#d63618')+circle(145,58,10,'#f15c2c')+circle(141,56,3,'#ffae62')+circle(149,61,3,'#ffae62')+'<circle cx="130" cy="82" r="6" fill="none" stroke="#392e24" stroke-width="4"/><path d="M155 77q14 5 3 15" fill="none" stroke="#ae4068" stroke-width="4"/><g transform="translate(134 69) rotate(-48) scale(.65)">'+leaf+'</g>'+circle(136,23,3,'#cd7328')+'</g>')+leaf.replace('M0','M0').replace(/^/,'<g transform="translate(111 126)">')+'</g>'
+ const burger='<rect x="28" y="148" width="184" height="52" rx="26" fill="#ce6723"/><rect x="28" y="145" width="184" height="46" rx="23" fill="#f4a53d"/><rect x="19" y="123" width="202" height="39" rx="19" fill="#58281b"/><path fill="#ffcf23" d="M20 119H221L176 155L106 130L63 150Z"/><rect x="26" y="102" width="188" height="21" rx="10" fill="#dd3317"/><path d="M23 106Q38 86 55 102T88 101T121 102T155 102T190 102T218 100" stroke="#5b9929" stroke-width="17" fill="none"/><path d="M23 94C25 4 213 4 217 94Z" fill="#ee902b"/><path d="M26 83C41 10 195 10 212 83Z" fill="#ffb749"/>'+repeat(15,i=>'<ellipse cx="'+(57+i*9)+'" cy="'+(73-Math.sin(i*.22)*((i*17)%32))+'" rx="4" ry="2" fill="white"/>')
+ const bowl=circle(120,120,96,'#164438')+circle(120,120,89,'#71321b')+circle(120,120,84,id==='rice'?'#ffe4a2':'#e38527')+repeat(id==='rice'?340:47,i=>'<g transform="rotate('+i*137+' 120 120)">'+(id==='rice'?'<ellipse cx="120" cy="'+(40+i%79)+'" rx="5" ry="2" fill="'+['white','#ffc566','#fff7d4'][i%3]+'"/>':'<path d="M70 65 Q '+(65+i*3)+' 170 137 110 T 170 176" fill="none" stroke="'+['#ffcd51','#b95017','#ffe588'][i%3]+'" stroke-width="4"/>')+'</g>')+repeat(39,i=>'<g transform="rotate('+i*137+' 120 120)"><rect x="114" y="'+(45+i*23%77)+'" width="11" height="8" rx="2" fill="'+['#ea471b','#378540','#82b237'][i%3]+'"/></g>')
+ return '<svg aria-hidden="true" viewBox="0 0 240 240">'+plate+({pizza,burger}[id]||bowl)+'</svg>'
+}
